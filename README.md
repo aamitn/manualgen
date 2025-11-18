@@ -1,8 +1,10 @@
-# ⚡ UPS Specification Manual Generator
+<img src="./icon.ico" align="left">
+
+# UPS Spec & Manual Generator
 
 A powerful, **PyQt6** based desktop application that automates the generation of detailed **Technical Specifications** for Uninterruptible Power Supply (UPS) and Bypass Panel Systems. Leveraging the `docxtpl` engine, this utility rapidly compiles complex configuration, rating, I/O, battery, and environmental data into a professional, ready-to-use `.docx` specification document based on a customizable template.
 
-Built for engineers and sales teams at **Bitmutex Technolgies**.
+Built for teams at **Liveline Electronics**.
 
 [![Latest Release](https://img.shields.io/github/v/release/aamitn/manualgen?style=for-the-badge&logo=github&label=Latest%20Version)](https://github.com/aamitn/manualgen/releases)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
