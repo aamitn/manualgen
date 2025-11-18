@@ -1,0 +1,74 @@
+# Author : Bitmuex Technoloies
+name: Build and Release Manual Generator 
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - '*'
+      
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: 🧩 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🐍 Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 📦 Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller python-docx PyQt6
+
+      - name: 🏗️ Build standalone executable
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --name=mgen app.py
+          mkdir dist_release
+          copy dist\mgen.exe dist_release\mgen.exe
+          copy template.docx dist_release\template.docx
+          copy icon.ico dist_release\icon.ico
+
+      - name: 🧰 Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: 📦 Build installer (.exe)
+        shell: cmd
+        run: |
+          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer\iscript.iss"
+          copy "installer\output\ManualGeneratorSetup.exe" "dist_release\ManualGeneratorSetup.exe"
+
+
+      - name: 🧾 Determine release tag and name
+        id: vars
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            TAG="Snapshot"
+          fi
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          echo "release_name=Manual Generator - $TAG" >> $GITHUB_OUTPUT
+
+      - name: 🚀 Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.vars.outputs.tag }}
+          name: ${{ steps.vars.outputs.release_name }}
+          draft: false
+          prerelease: ${{ steps.vars.outputs.tag == 'Snapshot' }}
+          files: |
+            dist_release/mgen.exe
+            dist_release/ManualGeneratorSetup.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
