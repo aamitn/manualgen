@@ -28,12 +28,12 @@ jobs:
       - name: 📦 Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt pyinstaller
 
       - name: 🏗️ Build standalone executable
         run: |
-          pip install pyinstaller
-          pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --name=mgen app.py
+          pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --name=mgen app.py --collect-all requests
+          
           mkdir dist_release
           copy dist\mgen.exe dist_release\mgen.exe
           copy template.docx dist_release\template.docx
