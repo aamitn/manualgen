@@ -1,5 +1,5 @@
 # Author : Bitmuex Technoloies
-name: Build and Release Manual Generator 
+name: Build and Release Manual Generator Workflow
 
 on:
   push:

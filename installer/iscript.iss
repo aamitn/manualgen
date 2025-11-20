@@ -17,7 +17,6 @@ ArchitecturesInstallIn64BitMode=x64
 ; Custom wizard images
 WizardSmallImageFile=logo.bmp    
 
-
 ; Use the main app icon (from project root)
 SetupIconFile="..\icon.ico"
 
