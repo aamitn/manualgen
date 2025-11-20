@@ -23,7 +23,7 @@ from PyQt6.QtGui import QAction, QIcon
 # --- Global Application Metadata ---
 APP_NAME = "Manual Generator"
 COMPANY_NAME = "Bitmutex Technolgies"
-APP_VERSION = "v0.7" # Current installed version
+APP_VERSION = "v0.8" # Current installed version
 GITHUB_REPO = "aamitn/manualgen" # usename/reponame
 GITHUB_URL_BASE = f"https://github.com/{GITHUB_REPO}/releases" # helper URL
 # -----------------------------------
