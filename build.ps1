@@ -40,6 +40,7 @@ pip install -r requirements.txt
 # Build EXE
 # -------------------------------------------------------------
 Write-Host "Building EXE with PyInstaller..."
+pip install pyinstaller
 pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --name=mgen app.py
 
 if ($LASTEXITCODE -ne 0) {

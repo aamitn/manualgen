@@ -2,10 +2,10 @@
 
 [Setup]
 AppName=Manual Generator
-AppVersion=0.6
+AppVersion=0.7
 DefaultDirName={pf}\Manual Generator
 DefaultGroupName=Manual Generator
-UninstallDisplayIcon={app}\app.exe
+UninstallDisplayIcon={app}\mgen.exe
 OutputDir=output
 OutputBaseFilename=ManualGeneratorSetup
 Compression=lzma
@@ -33,7 +33,7 @@ Source: "..\icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 ; Start Menu shortcut
-Name: "{group}\Manual Generator"; Filename: "{app}\app.exe"; IconFilename: "{app}\icon.ico"
+Name: "{group}\Manual Generator"; Filename: "{app}\mgen.exe"; IconFilename: "{app}\icon.ico"
 
 ; Desktop shortcut
 Name: "{commondesktop}\Manual Generator"; Filename: "{app}\mgen.exe"; IconFilename: "{app}\icon.ico"; Tasks: desktopicon
@@ -44,4 +44,4 @@ Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription
 
 [Run]
 ; Option to launch app after installation
-Filename: "{app}\app.exe"; Description: "Launch Manual Generator"; Flags: nowait postinstall skipifsilent shellexec
+Filename: "{app}\mgen.exe"; Description: "Launch Manual Generator"; Flags: nowait postinstall skipifsilent shellexec
