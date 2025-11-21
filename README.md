@@ -70,7 +70,7 @@ To create a standalone executable for deployment:
 
 2.  **Run the build command with custom naming:** Use the `--name` flag to specify the output filename, as discussed earlier.
     ```bash
-    pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --name=UPSManualGen app.py
+    pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --name=mgen app.py --collect-all requests
     ```
     The built executable, **`UPSManualGen.exe`**, will be located in the **`dist/`** folder.
 
